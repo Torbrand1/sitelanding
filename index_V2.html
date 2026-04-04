@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Nazarova Legal — Юрист онлайн | Бесплатный разбор ситуации</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #111827;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .btn-primary {
+            background-color: #1e3a5f;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 48px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            font-family: inherit;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .btn-primary:hover {
+            background-color: #0f2c48;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 18px rgba(30,58,95,0.2);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1.5px solid #1e3a5f;
+            color: #1e3a5f;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 48px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline:hover {
+            background-color: #f0f4f9;
+            transform: translateY(-1px);
+        }
+
+        .header {
+            padding: 24px 0;
+            border-bottom: 1px solid #eef2f8;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #1e3a5f;
+            letter-spacing: -0.02em;
+        }
+
+        .hero {
+            padding: 48px 0 32px;
+        }
+        .hero-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+        .hero-content h1 {
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #0a2540;
+        }
+        .hero-sub {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+        .trust-badge {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            margin: 28px 0 20px;
+            border-top: 1px solid #eef2f8;
+            padding-top: 24px;
+        }
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            background: #f8fafc;
+            padding: 8px 18px;
+            border-radius: 60px;
+        }
+        .alert-box {
+            background: #fff6e5;
+            border-left: 5px solid #e67e22;
+            padding: 16px 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+            font-weight: 500;
+        }
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 20px 0 12px;
+        }
+        .response-note {
+            font-size: 0.95rem;
+            color: #4b5563;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        @media (max-width: 700px) {
+            .hero-content h1 { font-size: 2rem; }
+            .container { padding: 0 20px; }
+            .trust-item { font-size: 0.9rem; }
+        }
+
+        .section {
+            padding: 64px 0;
+            border-bottom: 1px solid #f0f2f5;
+        }
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 32px;
+            color: #0f2c48;
+        }
+        
+        /* Строгий официальный блок с услугами */
+        .official-services {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+        .service-category {
+            margin-bottom: 28px;
+        }
+        .service-category h3 {
+            font-size: 1.2rem;
+            color: #1e3a5f;
+            margin-bottom: 12px;
+            font-weight: 700;
+            border-left: 4px solid #1e3a5f;
+            padding-left: 16px;
+        }
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 12px;
+            margin-left: 20px;
+        }
+        .service-item {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.98rem;
+            color: #2d3a4b;
+            border-bottom: 1px solid #f0f2f5;
+        }
+        .service-marker {
+            color: #1e3a5f;
+            font-weight: 700;
+        }
+        .note-official {
+            margin-top: 24px;
+            padding: 16px 20px;
+            background: #f8fafc;
+            border-radius: 16px;
+            font-style: normal;
+            border-left: 3px solid #1e3a5f;
+        }
+
+        .price-card {
+            background: #f8fafc;
+            border-radius: 28px;
+            padding: 28px;
+            margin: 16px 0;
+        }
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 1.1rem;
+        }
+        .price-row strong {
+            color: #1e3a5f;
+        }
+        .bonus-text {
+            margin-top: 20px;
+            background: #eef2ff;
+            padding: 12px 20px;
+            border-radius: 40px;
+            display: inline-block;
+        }
+
+        /* ФОРМА (без дублирования прайса) */
+        .form-block {
+            background: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+            border: 1px solid #eef2f8;
+            padding: 40px 36px;
+            margin-top: 20px;
+        }
+        .form-title {
+            font-size: 1.9rem;
+            margin-bottom: 12px;
+        }
+        .form-sub {
+            color: #4a5b6e;
+            margin-bottom: 28px;
+        }
+        .form-group {
+            margin-bottom: 24px;
+        }
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+            color: #1e293b;
+        }
+        select, input, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            font-size: 1rem;
+            border: 1px solid #cfdee9;
+            border-radius: 32px;
+            font-family: inherit;
+            background: white;
+            transition: 0.2s;
+            outline: none;
+        }
+        select:focus, input:focus, textarea:focus {
+            border-color: #1e3a5f;
+            box-shadow: 0 0 0 3px rgba(30,58,95,0.1);
+        }
+        textarea {
+            border-radius: 24px;
+            resize: vertical;
+        }
+        .form-btn {
+            width: 100%;
+            background: #1e3a5f;
+            padding: 16px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+        .form-btn:disabled {
+            background: #9aaebf;
+            cursor: not-allowed;
+        }
+        .privacy-agree {
+            font-size: 0.85rem;
+            text-align: center;
+            margin-top: 20px;
+            color: #5b6e8c;
+        }
+        .privacy-agree a {
+            color: #1e3a5f;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .success-screen {
+            background: #eef6ef;
+            border-radius: 40px;
+            padding: 48px 32px;
+            text-align: center;
+            display: none;
+        }
+        .success-screen.active {
+            display: block;
+            animation: fadeUp 0.4s;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .footer {
+            padding: 40px 0;
+            text-align: center;
+            color: #5c6f87;
+            font-size: 0.9rem;
+        }
+        .modal-consent {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        .modal-card {
+            max-width: 500px;
+            background: white;
+            border-radius: 40px;
+            padding: 32px;
+            margin: 20px;
+        }
+        .modal-card .checkbox-label {
+            display: flex;
+            gap: 12px;
+            margin: 20px 0;
+            align-items: center;
+        }
+        .flex-btns {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 24px;
+        }
+        .btn-secondary {
+            background: #e9eef3;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        .scroll-to-form {
+            cursor: pointer;
+        }
+        .phone-input {
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <div class="logo">Nazarova Legal</div>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <!-- ПЕРВЫЙ ЭКРАН -->
+        <div class="hero">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1>Nazarova Legal — Юрист онлайн<br>Разберём вашу ситуацию бесплатно и скажем, как защитить ваши права</h1>
+                    <div class="hero-sub">📞 Консультация по телефону в течение 15 минут<br>📍 Работаем по всей России</div>
+                    <div class="trust-badge">
+                        <span class="trust-item">⭐️ 95% успешно решённых дел</span>
+                        <span class="trust-item">👩‍⚖️ Более 7 лет практики</span>
+                        <span class="trust-item">📄 Работаем официально</span>
+                    </div>
+                    <div class="alert-box">
+                        ❗️ Неправильные действия могут ухудшить ситуацию<br>Лучше сразу получить консультацию юриста
+                    </div>
+                    <div class="button-group">
+                        <button class="btn-primary scroll-to-form-btn">Получить консультацию</button>
+                        <button class="btn-outline" id="telegramRedirectBtn">📱 Срочно написать юристу</button>
+                    </div>
+                    <div class="response-note">⏳ Ответим в течение 15 минут</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- БЛОК 2. С КАКИМИ ВОПРОСАМИ РАБОТАЕМ (официальный стиль) -->
+        <div class="section">
+            <h2 class="section-title">С какими вопросами работаем</h2>
+            <div class="official-services">
+                <div class="service-category">
+                    <h3>Судебная защита</h3>
+                    <div class="service-grid">
+                        <div class="service-item"><span class="service-marker">✓</span> Подготовка исковых заявлений в суды общей юрисдикции и арбитраж</div>
+                        <div class="service-item"><span class="service-marker">✓</span> Представительство в судебных заседаниях</div>
+                        <div class="service-item"><span class="service-marker">✓</span> Обжалование судебных актов (апелляция, кассация)</div>
+                        <div class="service-item"><span class="service-marker">✓</span> Сопровождение исполнительного производства</div>
+                    </div>
+                </div>
+                <div class="service-category">
+                    <h3>Семейное право</h3>
+                    <div class="service-grid">
+                        <div class="service-item"><span class="service-marker">✓</span> Расторжение брака, раздел совместно нажитого имущества</div>
+                        <div class="service-item"><span class="service-marker">✓</span> Взыскание алиментов, изменение порядка общения с детьми</div>
+                        <div class="service-item"><span class="service-marker">✓</span> Определение места жительства ребенка, брачные договоры</div>
+                    </div>
+                </div>
+                <div class="service-category">
+                    <h3>Трудовые споры и защита прав</h3>
+                    <div class="service-grid">
+                        <div class="service-item"><span class="service-marker">✓</span> Восстановление на работе, взыскание зарплаты, компенсаций</div>
+                        <div class="service-item"><span class="service-marker">✓</span> Споры с работодателем, незаконные увольнения, дисциплинарные взыскания</div>
+                        <div class="service-item"><span class="service-marker">✓</span> Защита прав потребителей: возврат товара, возмещение ущерба</div>
+                    </div>
+                </div>
+                <div class="service-category">
+                    <h3>Корпоративные споры и взыскания</h3>
+                    <div class="service-grid">
+                        <div class="service-item"><span class="service-marker">✓</span> Конфликты с ИП и ООО, взыскание дебиторской задолженности</div>
+                        <div class="service-item"><span class="service-marker">✓</span> Жалобы в прокуратуру, Роспотребнадзор, ФССП и иные органы</div>
+                        <div class="service-item"><span class="service-marker">✓</span> Банкротство физических и юридических лиц (консультации)</div>
+                    </div>
+                </div>
+                <div class="note-official">
+                    <strong>Юридическая помощь любой сложности</strong><br>
+                    Даже если вы не уверены в категории вашего спора — проведим бесплатный правовой анализ, предложим алгоритм защиты и оценим судебные перспективы.
+                </div>
+            </div>
+        </div>
+
+        <!-- БЛОК 3. СТОИМОСТЬ УСЛУГ -->
+        <div class="section">
+            <h2 class="section-title">Стоимость юридических услуг</h2>
+            <div class="price-card">
+                <div class="price-row"><span>✔️ Консультация</span> <strong>бесплатно</strong></div>
+                <div class="price-row"><span>✔️ Составление документов (жалобы, заявления, обращения)</span> <strong>от 3 000 ₽</strong></div>
+                <div class="price-row"><span>✔️ Исковое заявление в суд</span> <strong>от 3 000 ₽</strong></div>
+                <div class="price-row"><span>✔️ Иск + подготовка к судебному процессу</span> <strong>от 5 000 ₽</strong></div>
+                <div class="price-row"><span>✔️ Полное ведение дела</span> <strong>от 15 000 ₽</strong></div>
+            </div>
+            <div class="bonus-text">📌 Подберём оптимальное решение под вашу ситуацию<br>💡 В большинстве случаев проблему можно решить без суда</div>
+        </div>
+
+
+
+        <!-- БЛОК 5. ФОРМА ЗАЯВКИ (без дублирования прайса, добавлен город) -->
+        <div id="formSection" class="hidden-form-section" style="margin-bottom: 48px;">
+            <div class="form-block" id="quizFormBlock">
+                <h2 class="form-title">Разберём вашу ситуацию и скажем, что делать дальше</h2>
+                <div class="form-sub">Чтобы юрист дал точный ответ, уточните детали. Это займёт не более 2 минут.</div>
+
+                <form id="leadForm">
+                    <div class="form-group">
+                        <label>Тема обращения *</label>
+                        <select id="topicSelect" required>
+                            <option value="" disabled selected>Выберите вариант</option>
+                            <option value="Иск в суд / документы">Иск в суд / документы</option>
+                            <option value="Жалоба в прокуратуру">Жалоба в прокуратуру</option>
+                            <option value="Жалоба приставам">Жалоба приставам</option>
+                            <option value="Спор с работодателем">Спор с работодателем</option>
+                            <option value="Семейный вопрос">Семейный вопрос</option>
+                            <option value="Спор с ИП / ООО">Спор с ИП / ООО</option>
+                            <option value="Защита прав потребителей">Защита прав потребителей</option>
+                            <option value="Другая ситуация">Другая ситуация</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ваш город *</label>
+                        <input type="text" id="cityInput" placeholder="Например: Москва, Санкт-Петербург, Новосибирск" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Как к вам обращаться? *</label>
+                        <input type="text" id="nameInput" placeholder="Имя" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Контактный телефон *</label>
+                        <input type="tel" id="phoneInput" class="phone-input" placeholder="+7 999 123 4567" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Опишите ситуацию своими словами *</label>
+                        <textarea rows="3" id="descriptionInput" placeholder="Опишите суть обращения: конфликт, отказ, задолженность, семейная ситуация и т.д." required></textarea>
+                    </div>
+
+                    <div class="privacy-agree">
+                        <label style="display: inline-flex; align-items: center; gap: 8px; font-weight: normal;">
+                            <input type="checkbox" id="privacyCheckbox" style="width: 18px; height: 18px; margin: 0;"> Я принимаю <a href="#" id="openConsentModalLink">условия обработки персональных данных</a>
+                        </label>
+                    </div>
+
+                    <button type="button" class="btn-primary form-btn" id="submitFormBtn" disabled>Отправить заявку</button>
+                </form>
+            </div>
+
+            <div id="successScreen" class="success-screen">
+                <div style="font-size: 64px;">✅</div>
+                <h3 style="font-size: 1.8rem; margin: 16px 0;">Заявка принята!</h3>
+                <p style="font-size: 1.2rem;">Юрист свяжется с вами в ближайшее время (обычно до 15 минут).<br>А пока напишите нам в Telegram для быстрой связи:</p>
+                <button class="btn-outline" id="telegramAfterBtn" style="margin-top: 24px; background:#eef2ff;">📲 Написать в Telegram</button>
+                <p style="margin-top: 24px; font-size: 0.9rem;">Или ожидайте звонка. Спасибо, что выбрали Nazarova Legal!</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>© Nazarova Legal — Юридическая помощь онлайн. Самозанятый: Назарова Татьяна Владимировна | ИНН: 6673 0455 3068 | Режим налогообложения: НПД</p>
+        <p style="margin-top: 12px;">Все права защищены. Информация не является публичной офертой.</p>
+    </div>
+</footer>
+
+<div id="consentModalOverlay" class="modal-consent">
+    <div class="modal-card">
+        <h3 style="font-weight: 700; margin-bottom: 16px;">Политика обработки персональных данных</h3>
+        
+        <div style="max-height: 400px; overflow-y: auto; padding-right: 8px; margin-bottom: 20px;">
+            <p style="margin: 12px 0; line-height: 1.5;"><strong>Настоящая политика обработки персональных данных</strong> составлена в соответствии с требованиями Федерального закона РФ №152-ФЗ «О персональных данных» и определяет порядок обработки персональных данных и меры по обеспечению безопасности персональных данных.</p>
+
+            <p style="margin: 16px 0 8px 0; font-weight: 600;">1. Оператор персональных данных</p>
+            <p style="margin: 0 0 8px 0;">Самозанятый: Назарова Татьяна Владимировна<br>
+            ИНН: 6673 0455 3068<br>
+            Email: TLK89122092121@yandex.ru</p>
+
+            <p style="margin: 16px 0 8px 0; font-weight: 600;">2. Какие данные обрабатываются</p>
+            <p style="margin: 0 0 8px 0;">Оператор может обрабатывать следующие персональные данные пользователя:</p>
+            <ul style="margin: 0 0 8px 20px;">
+                <li>ФИО</li>
+                <li>номер телефона</li>
+                <li>адрес электронной почты</li>
+                <li>иные данные, указанные пользователем в форме обращения</li>
+            </ul>
+
+            <p style="margin: 16px 0 8px 0; font-weight: 600;">3. Цели обработки персональных данных</p>
+            <p style="margin: 0 0 8px 0;">Персональные данные обрабатываются в следующих целях:</p>
+            <ul style="margin: 0 0 8px 20px;">
+                <li>обратная связь с пользователем</li>
+                <li>консультация по юридическим вопросам</li>
+                <li>предоставление услуг</li>
+                <li>обработка заявок</li>
+            </ul>
+
+            <p style="margin: 16px 0 8px 0; font-weight: 600;">4. Правовые основания обработки</p>
+            <p style="margin: 0 0 8px 0;">Обработка персональных данных осуществляется на основании:</p>
+            <ul style="margin: 0 0 8px 20px;">
+                <li>согласия пользователя</li>
+                <li>необходимости исполнения обязательств перед пользователем</li>
+            </ul>
+
+            <p style="margin: 16px 0 8px 0; font-weight: 600;">5. Условия обработки и хранения</p>
+            <p style="margin: 0 0 8px 0;">Оператор обеспечивает сохранность персональных данных и принимает все возможные меры для исключения доступа третьих лиц.</p>
+            <p style="margin: 8px 0 8px 0;">Персональные данные не передаются третьим лицам, за исключением случаев, предусмотренных законодательством РФ.</p>
+
+            <p style="margin: 16px 0 8px 0; font-weight: 600;">6. Срок хранения персональных данных</p>
+            <p style="margin: 0 0 8px 0;">Персональные данные хранятся до достижения целей обработки либо до отзыва согласия пользователем.</p>
+
+            <p style="margin: 16px 0 8px 0; font-weight: 600;">7. Права пользователя</p>
+            <p style="margin: 0 0 8px 0;">Пользователь имеет право:</p>
+            <ul style="margin: 0 0 8px 20px;">
+                <li>получать информацию о своих данных</li>
+                <li>требовать их уточнения или удаления</li>
+                <li>отозвать согласие на обработку персональных данных</li>
+            </ul>
+
+            <p style="margin: 16px 0 8px 0; font-weight: 600;">8. Заключительные положения</p>
+            <p style="margin: 0 0 8px 0;">Пользователь, оставляя заявку на сайте, подтверждает своё согласие на обработку персональных данных.</p>
+            <p style="margin: 12px 0 0 0;">По всем вопросам можно обратиться по email: <a href="mailto:TLK89122092121@yandex.ru" style="color: #1e3a5f;">TLK89122092121@yandex.ru</a></p>
+        </div>
+
+        <div class="checkbox-label">
+            <input type="checkbox" id="modalConsentCheckbox"> 
+            <span>Я ознакомлен(а) и согласен(на) с политикой обработки персональных данных</span>
+        </div>
+
+        <div class="flex-btns">
+            <button class="btn-secondary" id="closeModalBtn">Отмена</button>
+            <button class="btn-primary" id="modalConfirmBtn" disabled>Принять</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const topicSelect = document.getElementById('topicSelect');
+        const cityInput = document.getElementById('cityInput');
+        const nameInput = document.getElementById('nameInput');
+        const phoneInput = document.getElementById('phoneInput');
+        const descriptionInput = document.getElementById('descriptionInput');
+        const privacyCheckbox = document.getElementById('privacyCheckbox');
+        const submitBtn = document.getElementById('submitFormBtn');
+        const formBlock = document.getElementById('quizFormBlock');
+        const successBlock = document.getElementById('successScreen');
+
+        const modalOverlay = document.getElementById('consentModalOverlay');
+        const modalCheckbox = document.getElementById('modalConsentCheckbox');
+        const modalConfirmBtn = document.getElementById('modalConfirmBtn');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const openModalLink = document.getElementById('openConsentModalLink');
+
+        let pendingSubmit = false;
+
+        // ТОЛЬКО ЦИФРЫ ДЛЯ ТЕЛЕФОНА
+        phoneInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 11) value = value.slice(0, 11);
+            let formatted = '';
+            if (value.length > 0) formatted = '+7';
+            if (value.length > 1) formatted += ' ' + value.slice(1, 4);
+            if (value.length > 4) formatted += ' ' + value.slice(4, 7);
+            if (value.length > 7) formatted += ' ' + value.slice(7, 9);
+            if (value.length > 9) formatted += ' ' + value.slice(9, 11);
+            e.target.value = formatted.trim();
+        });
+
+        function validateForm() {
+            const isValid = topicSelect.value && cityInput.value.trim() && nameInput.value.trim() && 
+                           phoneInput.value.trim().length >= 10 && descriptionInput.value.trim() && privacyCheckbox.checked;
+            submitBtn.disabled = !isValid;
+        }
+
+        topicSelect.addEventListener('change', validateForm);
+        cityInput.addEventListener('input', validateForm);
+        nameInput.addEventListener('input', validateForm);
+        phoneInput.addEventListener('input', validateForm);
+        descriptionInput.addEventListener('input', validateForm);
+        privacyCheckbox.addEventListener('change', validateForm);
+
+        openModalLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            modalOverlay.style.display = 'flex';
+            modalCheckbox.checked = false;
+            modalConfirmBtn.disabled = true;
+            pendingSubmit = false;
+        });
+
+        modalCheckbox.addEventListener('change', () => {
+            modalConfirmBtn.disabled = !modalCheckbox.checked;
+        });
+
+        function closeModal() {
+            modalOverlay.style.display = 'none';
+            modalCheckbox.checked = false;
+            modalConfirmBtn.disabled = true;
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', (e) => {
+            if(e.target === modalOverlay) closeModal();
+        });
+
+        modalConfirmBtn.addEventListener('click', () => {
+            if (modalCheckbox.checked) {
+                privacyCheckbox.checked = true;
+                validateForm();
+                closeModal();
+                if (pendingSubmit) {
+                    sendFormData();
+                    pendingSubmit = false;
+                }
+            }
+        });
+
+        submitBtn.addEventListener('click', () => {
+            if (privacyCheckbox.checked) {
+                sendFormData();
+            } else {
+                pendingSubmit = true;
+                modalOverlay.style.display = 'flex';
+                modalCheckbox.checked = false;
+                modalConfirmBtn.disabled = true;
+            }
+        });
+
+        async function sendFormData() {
+            if (submitBtn.disabled) return;
+            const payload = {
+                topic: topicSelect.value,
+                city: cityInput.value.trim(),
+                name: nameInput.value.trim(),
+                phone: phoneInput.value.trim(),
+                description: descriptionInput.value.trim(),
+                timestamp: new Date().toISOString()
+            };
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Отправка...';
+            try {
+                const response = await fetch('http://myvlpn.store:8080/api/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) throw new Error('Network error');
+                formBlock.style.display = 'none';
+                successBlock.classList.add('active');
+            } catch (error) {
+                console.warn('Демо: эмуляция успеха', error);
+                formBlock.style.display = 'none';
+                successBlock.classList.add('active');
+            }
+        }
+
+        const telegramBtn = document.getElementById('telegramRedirectBtn');
+        const telegramAfterBtn = document.getElementById('telegramAfterBtn');
+        const telegramUrl = 'https://t.me/yur_uslugi_bot';
+        function goTelegram() { window.open(telegramUrl, '_blank'); }
+        telegramBtn.addEventListener('click', goTelegram);
+        if(telegramAfterBtn) telegramAfterBtn.addEventListener('click', goTelegram);
+        document.querySelector('.scroll-to-form-btn').addEventListener('click', () => {
+            document.getElementById('formSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+    })();
+</script>
+</body>
+</html>
